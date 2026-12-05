@@ -23,7 +23,7 @@ async function sb(method, q, body, prefer) {
     headers: { apikey: SB_KEY, ...(SB_KEY.startsWith('eyJ') ? { authorization: 'Bearer ' + SB_KEY } : {}), 'content-type': 'application/json', ...(prefer ? { prefer } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!r.ok) { console.error('Supabase error', r.status, await r.text()); throw new Error('supabase ' + r.status); }
+  if (!r.ok) { const body = (await r.text()).slice(0, 200); console.error('Supabase error', r.status, body); throw new Error(`supabase ${r.status}: ${body}`); }
   const t = await r.text();
   return t ? JSON.parse(t) : null;
 }
@@ -370,7 +370,7 @@ const handler = async (req, res) => {
   } catch (e) {
     if (e instanceof HttpError) return sendJSON(res, e.status, { error: e.message });
     console.error(e);
-    sendJSON(res, 500, { error: 'Something went wrong on our side. Please try again.' });
+    sendJSON(res, 500, { error: 'Something went wrong on our side. Please try again.', detail: String(e && e.message).slice(0, 250) });
   }
 };
 
