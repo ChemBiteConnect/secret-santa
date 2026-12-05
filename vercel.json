@@ -1,4 +1,7 @@
 {
   "functions": { "api/index.js": { "includeFiles": "public/**" } },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index?__p=api/:path*" },
+    { "source": "/:path((?!api/).*)", "destination": "/api/index?__p=:path" }
+  ]
 }

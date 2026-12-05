@@ -351,6 +351,8 @@ function serveStatic(res, file) {
 
 const handler = async (req, res) => {
   const url = new URL(req.url, 'http://x');
+  // On Vercel, rewrites deliver every request as /api/index?__p=<original path>.
+  if (url.pathname === '/api/index' && url.searchParams.has('__p')) url.pathname = '/' + url.searchParams.get('__p').replace(/^\/+/, '');
   try {
     if (url.pathname.startsWith('/api/')) {
       for (const r of routes) {
