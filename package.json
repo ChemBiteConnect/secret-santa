@@ -1,0 +1,8 @@
+{
+  "name": "secret-santa",
+  "version": "1.0.0",
+  "description": "Private Secret Santa draws with secret links, anonymous hints and AI gift ideas",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
